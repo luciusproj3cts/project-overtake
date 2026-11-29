@@ -1,0 +1,38 @@
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+/**
+ * OVERTAKE app configuration (Expo dynamic config).
+ *
+ * Expo CLI loads `.env` files before evaluating this file, so `process.env.EXPO_PUBLIC_*`
+ * values are available here (for config plugins that need them) and are inlined into app code
+ * at bundle time. Only `EXPO_PUBLIC_*` values may ever reach the app; secrets never belong here.
+ *
+ * The Android package is temporary (`com.overtake.dev`); the final app ID must be chosen
+ * before the first Google Play upload.
+ */
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: 'OVERTAKE',
+  slug: 'overtake',
+  owner: 'lucius.proj3cts',
+  version: '1.0.0',
+  scheme: 'overtake',
+  platforms: ['android'],
+  orientation: 'portrait',
+  icon: './assets/icon.png',
+  userInterfaceStyle: 'light',
+  android: {
+    package: 'com.overtake.dev',
+    adaptiveIcon: {
+      backgroundColor: '#E6F4FE',
+      foregroundImage: './assets/android-icon-foreground.png',
+      backgroundImage: './assets/android-icon-background.png',
+      monochromeImage: './assets/android-icon-monochrome.png',
+    },
+    predictiveBackGestureEnabled: false,
+  },
+  plugins: ['expo-router', 'expo-status-bar'],
+  experiments: {
+    typedRoutes: true,
+  },
+});

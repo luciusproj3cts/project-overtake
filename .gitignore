@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment files hold keys: never commit them. Only the example (no values) is tracked.
+.env*
+!.env.example
+
+# Expo and generated native projects (rebuilt from app.config.ts on every build)
+.expo/
+android/
+ios/
+
+# Signing keys
+*.keystore
+*.jks
+
+# Supabase CLI local cache (linked project ref, CLI version)
+supabase/.temp/
