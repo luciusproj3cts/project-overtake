@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { colors, type } from '../src/theme/tokens';
+
 /** Placeholder home screen. Replaced by the tab shell and sign-in gate in Tasks 3 and 5. */
 export default function Index() {
   return (
@@ -14,9 +16,10 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colors.paper,
   },
   wordmark: {
-    fontSize: 32,
-    fontWeight: '900',
+    ...type.h1,
+    color: colors.ink,
   },
 });
