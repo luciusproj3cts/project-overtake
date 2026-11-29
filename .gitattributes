@@ -1,0 +1,10 @@
+# Keep LF line endings in the working copy on Windows too, so Prettier/ESLint (endOfLine: lf)
+# don't flag every line after a checkout.
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.otf binary

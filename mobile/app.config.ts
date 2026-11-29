@@ -35,4 +35,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   experiments: {
     typedRoutes: true,
   },
+  extra: {
+    ...config.extra,
+    eas: {
+      // EAS project @lucius.proj3cts/overtake (not a secret; it ships inside every build).
+      projectId: '5e56553c-398c-4c0c-8f52-463f27f16260',
+    },
+  },
 });
