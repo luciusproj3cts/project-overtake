@@ -73,13 +73,13 @@ All values below become **code tokens** (one shared theme file in the app), so t
 | **Stat block** | Label (Space Mono bold, small) above a big display number, in a bordered grid cell. Top speed cell is inverted (black fill, lime text). |
 | **List row** (leaderboard, trips) | 2 px bottom border; rank in display font; #1 row highlighted lime. |
 | **Pinned "You" row** | Lime fill, black border, hard shadow; shows rank, value, and distance to the next rank. |
-| **Bottom tabs** | 5 equal cells with black dividers; text labels (DRIVE · TRIPS · RANKS · COMMUNITY · PROFILE); active tab = lime fill. |
+| **Bottom tabs** | 4 equal cells with black dividers; text labels (DRIVE · RANKS · SOCIAL · PROFILE); active tab = lime fill plus a thicker black bar along its top edge (so state is not shown by colour alone, §7). |
 | **Recording bar** | Black strip with lime "● REC" and the car selector. |
 | **Text input** | Paper background, 3 px black border, Space Mono; focus = border thickens to 4 px and the label gets a lime background. Error = `danger` border + message. |
 | **Photo placeholder** | `paper-deep` block with an uppercase label. |
 | **Icons** | Simple square-capped line icons (2 px), used sparingly. Tabs use text labels. |
 
-**Tab names [Decided]:** DRIVE · TRIPS · RANKS · COMMUNITY · PROFILE. Labels are 11 px Space Mono bold so the longer names fit five equal tabs.
+**Tab names [Decided, updated 2026-11-30]:** DRIVE · RANKS · SOCIAL · PROFILE. Trips are not a tab: the trip history is listed under the START button on the Drive screen. Labels are 11 px Space Mono bold and shrink slightly rather than truncate at large system text sizes.
 
 ## 5. Trip card (shareable)
 

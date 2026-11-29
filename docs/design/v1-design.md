@@ -184,12 +184,11 @@ Reasoning: iOS is planned (rules out C); the founder's workflow already assumes 
 
 ## 7. App structure
 
-**Bottom tabs [Claude's call]:**
-1. **Drive:** big Start/Stop button, live distance/time while recording, car selector.
-2. **Trips:** history list → trip detail → share card.
-3. **Leaderboard:** Distance / Trips × This week / All-time.
-4. **Community:** feed → post → comments; create post.
-5. **Profile:** stats, cars, settings, sign out, delete account.
+**Bottom tabs [Decided 2026-11-30: four tabs]:**
+1. **Drive:** big Start/Stop button, live distance/time while recording, car selector. **Trip history is listed under the Start button** (history list → trip detail → share card); trips are not a separate tab.
+2. **Ranks (leaderboard):** Distance / Trips × This week / All-time.
+3. **Social:** the community feed → post → comments; create post. (Tab label SOCIAL; the feature is still called Community in §6.4.)
+4. **Profile:** stats, cars, settings, sign out, delete account.
 
 **Repository layout [Claude's call]:**
 ```

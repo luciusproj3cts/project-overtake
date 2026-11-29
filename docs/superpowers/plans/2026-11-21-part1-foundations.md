@@ -25,7 +25,7 @@
 - Cars: max **3** per user, **1** photo per car. Photos: JPEG, longest side ≤ **1280 px**, ≤ **400 KB**.
 - Username: 3–20 characters, lowercase `a–z`, `0–9`, `.` and `_`, unique (case-insensitive). Display name: 1–40 characters.
 - Analytics never receives email, username, display name or location.
-- Tabs: DRIVE · TRIPS · RANKS · COMMUNITY · PROFILE.
+- Tabs: DRIVE · RANKS · SOCIAL · PROFILE (founder decision 2026-11-30: trip history is listed under START on the Drive screen; COMMUNITY tab renamed SOCIAL).
 
 ## Review Focus
 
@@ -132,28 +132,32 @@ expect(screen.getByText('Username taken')).toBeTruthy();
 - [ ] **Step 5: Check on phone:** temporary preview of all components on `app/index.tsx` matches the mockup style (square corners, thick borders, lime primary button with hard shadow). Founder confirms.
 - [ ] **Step 6: Commit** `feat: design tokens, fonts and core UI components`.
 
-### Task 3: Five-tab app shell
+### Task 3: Four-tab app shell
+
+> Updated 2026-11-30 (founder): TRIPS moved into DRIVE (trip history listed under START), COMMUNITY tab renamed SOCIAL, and the active tab also gets a thicker top bar (design-system §7: state never by colour alone).
 
 **Files:**
-- Create: `mobile/app/(tabs)/_layout.tsx`, `drive.tsx`, `trips.tsx`, `ranks.tsx`, `community.tsx`, `profile.tsx`, `mobile/src/components/ui/TabBar.tsx`
-- Test: `mobile/src/components/ui/__tests__/TabBar.test.tsx`
+- Create: `mobile/app/(tabs)/_layout.tsx`, `drive.tsx`, `ranks.tsx`, `social.tsx`, `profile.tsx`, `mobile/src/components/ui/TabBar.tsx`
+- Modify: `mobile/app/index.tsx` (redirect to `/drive`; Task 5 replaces it with the routing gate)
+- Test: `mobile/src/components/ui/__tests__/TabBar.test.tsx`, `mobile/src/__tests__/app-shell.test.tsx` (replaces `smoke.test.tsx`)
 
 **Interfaces:**
-- Produces: route group `(tabs)` with routes `drive` (initial), `trips`, `ranks`, `community`, `profile`; custom `<TabBar>` used by the tabs layout. Placeholder screens show their title (e.g. `DRIVE`) and "Coming in Part N".
+- Produces: route group `(tabs)` with routes `drive` (initial), `ranks`, `social`, `profile`; custom `<TabBar>` used by the tabs layout. Placeholder screens show their title (e.g. `DRIVE`) and "Coming in Part N"; DRIVE shows a START placeholder with a TRIPS section under it.
 
-- [ ] **Step 1: Write failing test**
+- [ ] **Step 1: Write failing tests**
 
 ```tsx
-render(<TabBar state={{ index: 2, routes: fiveRoutes }} ... />);
-['DRIVE','TRIPS','RANKS','COMMUNITY','PROFILE'].forEach(l => expect(screen.getByText(l)).toBeTruthy());
-expect(screen.getByText('RANKS').parent).toHaveStyle({ backgroundColor: colors.accent }); // active tab
-expect(screen.getAllByRole('tab')).toHaveLength(5); // each ≥ 56 px tall
+render(<TabBar state={{ index: 1, routes: fourRoutes }} ... />);
+['DRIVE','RANKS','SOCIAL','PROFILE'].forEach(l => expect(screen.getByText(l)).toBeTruthy());
+expect(screen.getByRole('tab', { name: 'RANKS' })).toHaveStyle({ backgroundColor: colors.accent }); // active tab
+expect(screen.getAllByRole('tab')).toHaveLength(4); // each ≥ 56 px tall
+// app-shell: the app opens on /drive showing the DRIVE header and the four tabs
 ```
 
-- [ ] **Step 2: Run** the test. Expected: FAIL.
-- [ ] **Step 3: Implement** the tab layout and `TabBar` (5 equal cells, 2 px ink dividers, 3 px top border, 11 px Space Mono bold labels, active cell lime).
-- [ ] **Step 4: Run** `npm test`. Expected: PASS. On phone: all five tabs switch, labels fit without truncation.
-- [ ] **Step 5: Commit** `feat: five-tab app shell`.
+- [ ] **Step 2: Run** the tests. Expected: FAIL.
+- [ ] **Step 3: Implement** the tab layout and `TabBar` (4 equal cells, 2 px ink dividers, 3 px top border, 11 px Space Mono bold labels, active cell lime + thicker top bar, paper padding under the cells for the Android navigation bar).
+- [ ] **Step 4: Run** `npm test`. Expected: PASS. On phone: all four tabs switch, labels fit without truncation, DRIVE shows TRIPS under START.
+- [ ] **Step 5: Commit** `feat: four-tab app shell`.
 
 ### Task 4: Database schema, security rules and database tests
 
