@@ -1,25 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Redirect } from 'expo-router';
 
-import { colors, type } from '../src/theme/tokens';
-
-/** Placeholder home screen. Replaced by the tab shell and sign-in gate in Tasks 3 and 5. */
+/** Opens the app on the DRIVE tab. Task 5 replaces this with the sign-in / onboarding gate. */
 export default function Index() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.wordmark}>OVERTAKE</Text>
-    </View>
-  );
+  return <Redirect href="/drive" />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.paper,
-  },
-  wordmark: {
-    ...type.h1,
-    color: colors.ink,
-  },
-});
