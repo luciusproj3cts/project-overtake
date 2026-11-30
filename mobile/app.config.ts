@@ -23,6 +23,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   userInterfaceStyle: 'light',
   android: {
     package: 'com.overtake.dev',
+    // Keep app data (including the saved sign-in) out of Google backups. Users sign in again on a
+    // new phone; their trips, cars and profile live on the server.
+    allowBackup: false,
     adaptiveIcon: {
       backgroundColor: '#E6F4FE',
       foregroundImage: './assets/android-icon-foreground.png',
@@ -31,7 +34,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     predictiveBackGestureEnabled: false,
   },
-  plugins: ['expo-router', 'expo-status-bar'],
+  plugins: ['expo-router', 'expo-status-bar', 'expo-sqlite'],
   experiments: {
     typedRoutes: true,
   },
