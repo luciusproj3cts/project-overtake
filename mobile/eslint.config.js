@@ -9,4 +9,12 @@ module.exports = defineConfig([
   {
     ignores: ['dist/*', '.expo/*', 'expo-env.d.ts', 'android/*', 'ios/*'],
   },
+  {
+    // Database tests run in Node, where reading env vars by name is fine. The rule exists for app
+    // code, where Expo only inlines EXPO_PUBLIC_* values written as process.env.NAME.
+    files: ['tests/db/**/*.ts'],
+    rules: {
+      'expo/no-dynamic-env-var': 'off',
+    },
+  },
 ]);

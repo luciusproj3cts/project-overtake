@@ -1,0 +1,9 @@
+{
+  "//": "Database tests run in Node (not on the phone), so only they get Node's types.",
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["jest", "node"]
+  },
+  "include": ["./**/*.ts"],
+  "exclude": []
+}
