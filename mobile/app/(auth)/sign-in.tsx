@@ -1,17 +1,69 @@
-import { StyleSheet, Text } from 'react-native';
+import { useLinkingURL } from 'expo-linking';
+import { useState } from 'react';
 
-import { Screen } from '../../src/components/ui/Screen';
-import { colors, type } from '../../src/theme/tokens';
+import { Button } from '../../src/components/ui/Button';
+import { TextField } from '../../src/components/ui/TextField';
+import { AuthForm, FormLink, FormMessage } from '../../src/features/auth/AuthForm';
+import { mapAuthError } from '../../src/features/auth/authErrors';
+import { parseAuthLink } from '../../src/features/auth/authLinks';
+import { signInWithEmail } from '../../src/features/auth/authService';
+import { validateEmail } from '../../src/features/auth/validation';
 
-/** Placeholder: email sign-in arrives in Task 6, Google sign-in in Task 7. */
 export default function SignInScreen() {
+  // Opened from an expired confirmation link: explain instead of failing silently.
+  const link = parseAuthLink(useLinkingURL());
+  const linkError = link?.kind === 'error' ? mapAuthError({ code: link.code ?? undefined }) : null;
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit() {
+    const emailProblem = validateEmail(email);
+    setEmailError(emailProblem);
+    setFormError(null);
+    if (emailProblem) {
+      return;
+    }
+    if (!password) {
+      setFormError('Enter your password');
+      return;
+    }
+    setBusy(true);
+    const result = await signInWithEmail(email, password);
+    setBusy(false);
+    if (!result.ok) {
+      setFormError(result.message);
+    }
+    // On success the startup gate moves on to profile setup or the app.
+  }
+
   return (
-    <Screen title="Sign in">
-      <Text style={styles.note}>Email sign-in arrives in Task 6 and Google sign-in in Task 7.</Text>
-    </Screen>
+    <AuthForm title="Sign in">
+      {linkError ? <FormMessage tone="error">{linkError}</FormMessage> : null}
+      <TextField
+        label="Email"
+        value={email}
+        onChangeText={setEmail}
+        error={emailError ?? undefined}
+        autoCapitalize="none"
+        keyboardType="email-address"
+        autoComplete="email"
+      />
+      <TextField
+        label="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+        autoCapitalize="none"
+        autoComplete="current-password"
+      />
+      {formError ? <FormMessage tone="error">{formError}</FormMessage> : null}
+      <Button label="Sign in" loading={busy} onPress={() => void submit()} />
+      <FormLink href="/sign-up">Create an account</FormLink>
+      <FormLink href="/forgot-password">Forgot password?</FormLink>
+    </AuthForm>
   );
 }
-
-const styles = StyleSheet.create({
-  note: { ...type.body, color: colors.muted },
-});

@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 
 import { resolveRoute } from '../src/features/auth/resolveRoute';
 import { LoadingScreen, OfflineScreen } from '../src/features/auth/StartupScreens';
+import { useAuthLinkSignIn } from '../src/features/auth/useAuthLinkSignIn';
 import { SessionProvider, useSession } from '../src/features/auth/useSession';
 import { MyProfileProvider, useMyProfile } from '../src/features/profile/useMyProfile';
 import { useAppFonts } from '../src/theme/fonts';
@@ -22,6 +23,7 @@ export default function RootLayout() {
  * Expo Router sends the user to whichever one is unlocked.
  */
 function RootNavigator() {
+  useAuthLinkSignIn();
   const fontsLoaded = useAppFonts();
   const { session, loading: sessionLoading } = useSession();
   const { profile, loading: profileLoading, error: profileError, refresh } = useMyProfile();

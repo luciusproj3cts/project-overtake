@@ -21,6 +21,21 @@ export const supabase = createClient(env.supabaseUrl, env.supabasePublishableKey
   },
 });
 
+/**
+ * A short-lived client that never saves its session. Used for the password-reset link so the reset
+ * session never becomes the app's sign-in (the startup gate would switch screens mid-reset).
+ */
+export function createIsolatedClient() {
+  return createClient(env.supabaseUrl, env.supabasePublishableKey, {
+    auth: {
+      storageKey: 'overtake.isolated',
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  });
+}
+
 // Refresh the sign-in only while the app is on screen: saves battery and network in the background.
 AppState.addEventListener('change', (state) => {
   if (state === 'active') {

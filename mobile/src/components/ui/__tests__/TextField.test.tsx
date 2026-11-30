@@ -39,4 +39,20 @@ describe('TextField', () => {
 
     expect(input).toHaveStyle({ borderWidth: 4 });
   });
+
+  it('passes the keyboard type and autofill hint to the phone', async () => {
+    await render(
+      <TextField
+        label="Email"
+        value=""
+        onChangeText={jest.fn()}
+        keyboardType="email-address"
+        autoComplete="email"
+      />,
+    );
+    const input = screen.getByLabelText('Email');
+
+    expect(input.props.keyboardType).toBe('email-address');
+    expect(input.props.autoComplete).toBe('email');
+  });
 });

@@ -12,6 +12,9 @@ const mockAuth = {
   refresh: jest.fn(async () => {}),
 };
 
+// Screens import the auth service, which builds the Supabase client; no network in these tests.
+jest.mock('../lib/supabase', () => ({ supabase: {}, createIsolatedClient: jest.fn() }));
+
 jest.mock('../features/auth/useSession', () => ({
   SessionProvider: ({ children }: { children: ReactNode }) => children,
   useSession: () => ({ session: mockAuth.session, loading: false }),

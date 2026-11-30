@@ -11,6 +11,9 @@ export type TextFieldProps = {
   error?: string;
   secureTextEntry?: boolean;
   autoCapitalize?: TextInputProps['autoCapitalize'];
+  keyboardType?: TextInputProps['keyboardType'];
+  /** Autofill hint for the phone and password managers (e.g. 'email', 'current-password'). */
+  autoComplete?: TextInputProps['autoComplete'];
 };
 
 const FOCUSED_BORDER = 4;
@@ -26,6 +29,8 @@ export function TextField({
   error,
   secureTextEntry,
   autoCapitalize,
+  keyboardType,
+  autoComplete,
 }: TextFieldProps) {
   const [focused, setFocused] = useState(false);
   const borderWidth = focused ? FOCUSED_BORDER : border.main;
@@ -42,6 +47,8 @@ export function TextField({
         onBlur={() => setFocused(false)}
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
+        keyboardType={keyboardType}
+        autoComplete={autoComplete}
         placeholderTextColor={colors.muted}
         style={[
           styles.input,
