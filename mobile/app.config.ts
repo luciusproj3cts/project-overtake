@@ -33,8 +33,29 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       monochromeImage: './assets/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
+    // Photos come through Android's system photo picker, which needs no media permission. Google
+    // Play only allows broad photo/video access for apps whose core purpose needs it, so block it
+    // in case a library adds it. (Storage permissions capped at Android 12 stay for old phones.)
+    blockedPermissions: [
+      'android.permission.READ_MEDIA_IMAGES',
+      'android.permission.READ_MEDIA_VIDEO',
+      'android.permission.READ_MEDIA_AUDIO',
+      'android.permission.READ_MEDIA_VISUAL_USER_SELECTED',
+    ],
   },
-  plugins: ['expo-router', 'expo-status-bar', 'expo-sqlite'],
+  plugins: [
+    'expo-router',
+    'expo-status-bar',
+    'expo-sqlite',
+    [
+      'expo-image-picker',
+      {
+        cameraPermission: 'Allow OVERTAKE to use your camera to add a photo of your car.',
+        // Photos only, never video: no microphone permission.
+        microphonePermission: false,
+      },
+    ],
+  ],
   experiments: {
     typedRoutes: true,
   },
