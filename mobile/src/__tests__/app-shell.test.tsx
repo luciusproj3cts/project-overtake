@@ -14,6 +14,8 @@ const mockAuth = {
 
 // Screens import the auth service, which builds the Supabase client; no network in these tests.
 jest.mock('../lib/supabase', () => ({ supabase: {}, createIsolatedClient: jest.fn() }));
+// Google sign-in loads a native module and the app settings; not needed for routing tests.
+jest.mock('../features/auth/googleSignIn', () => ({ signInWithGoogle: jest.fn() }));
 
 jest.mock('../features/auth/useSession', () => ({
   SessionProvider: ({ children }: { children: ReactNode }) => children,

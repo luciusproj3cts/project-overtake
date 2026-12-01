@@ -42,6 +42,16 @@ describe('Button', () => {
     expect(screen.getByText('SAVING')).toBeTruthy();
   });
 
+  it('shows an optional icon before the label, swapped for the spinner while loading', async () => {
+    const icon = { uri: 'icon.png' };
+    await render(<Button label="Continue" onPress={jest.fn()} icon={icon} />);
+    expect(screen.getByTestId('button-icon')).toBeTruthy();
+
+    await render(<Button label="Continue" onPress={jest.fn()} icon={icon} loading />);
+    expect(screen.queryByTestId('button-icon')).toBeNull();
+    expect(screen.getByLabelText('Loading')).toBeTruthy();
+  });
+
   it('drops its hard shadow and shifts 6 px while pressed in', async () => {
     await render(<Button label="Save" onPress={jest.fn()} />);
     const button = screen.getByRole('button');

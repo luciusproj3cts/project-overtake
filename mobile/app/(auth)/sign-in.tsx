@@ -3,10 +3,11 @@ import { useState } from 'react';
 
 import { Button } from '../../src/components/ui/Button';
 import { TextField } from '../../src/components/ui/TextField';
-import { AuthForm, FormLink, FormMessage } from '../../src/features/auth/AuthForm';
+import { AuthForm, FormDivider, FormLink, FormMessage } from '../../src/features/auth/AuthForm';
 import { mapAuthError } from '../../src/features/auth/authErrors';
 import { parseAuthLink } from '../../src/features/auth/authLinks';
 import { signInWithEmail } from '../../src/features/auth/authService';
+import { GoogleSignInButton } from '../../src/features/auth/GoogleSignInButton';
 import { validateEmail } from '../../src/features/auth/validation';
 
 export default function SignInScreen() {
@@ -62,6 +63,8 @@ export default function SignInScreen() {
       />
       {formError ? <FormMessage tone="error">{formError}</FormMessage> : null}
       <Button label="Sign in" loading={busy} onPress={() => void submit()} />
+      <FormDivider />
+      <GoogleSignInButton />
       <FormLink href="/sign-up">Create an account</FormLink>
       <FormLink href="/forgot-password">Forgot password?</FormLink>
     </AuthForm>

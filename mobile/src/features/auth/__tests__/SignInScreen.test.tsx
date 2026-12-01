@@ -4,6 +4,8 @@ import SignInScreen from '../../../../app/(auth)/sign-in';
 import { signInWithEmail } from '../authService';
 
 jest.mock('../authService', () => ({ signInWithEmail: jest.fn() }));
+// Google sign-in talks to a native module; its own tests cover it.
+jest.mock('../googleSignIn', () => ({ signInWithGoogle: jest.fn() }));
 jest.mock('expo-linking', () => ({ useLinkingURL: () => mockLinkingUrl }));
 // Stand-in for Expo Router's Link: renders its text (React Native needs text inside <Text>).
 jest.mock('expo-router', () => {
@@ -59,6 +61,13 @@ describe('Sign in screen', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Sign in' }));
 
     expect(await screen.findByText('Wrong email or password')).toBeTruthy();
+  });
+
+  it('offers Google sign-in as an alternative', async () => {
+    await render(<SignInScreen />);
+
+    expect(screen.getByText('OR')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeTruthy();
   });
 
   it('explains an expired email link it was opened from', async () => {

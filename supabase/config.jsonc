@@ -390,6 +390,21 @@
         "skip_nonce_check": false,
         // If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
         "email_optional": false
+      },
+      // Native Google sign-in on Android (Task 7): the app gets a Google ID token and hands it to
+      // signInWithIdToken. Client IDs are public (they ship inside the app); the Web client ID comes
+      // first, then the Android client for the EAS development keystore (Google Cloud project
+      // "overtake", client "OVERTAKE (dev) Pixel 9a"). A Play Store build needs another Android
+      // client for its signing key. No client secret: the ID-token flow never uses it.
+      "google": {
+        "enabled": true,
+        "client_id": "599055293805-9c2h1fq8memn1ikukt1mrndqitpo5958.apps.googleusercontent.com,599055293805-6b4utgvnhkujt857pjk2g51t0s6cmf74.apps.googleusercontent.com",
+        "secret": "",
+        "redirect_uri": "",
+        "url": "",
+        // Keep the nonce check on: the Android library sends no nonce, so tokens carry none.
+        "skip_nonce_check": false,
+        "email_optional": false
       }
     },
 

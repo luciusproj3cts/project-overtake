@@ -2,8 +2,9 @@ import { useState } from 'react';
 
 import { Button } from '../../src/components/ui/Button';
 import { TextField } from '../../src/components/ui/TextField';
-import { AuthForm, FormLink, FormMessage } from '../../src/features/auth/AuthForm';
+import { AuthForm, FormDivider, FormLink, FormMessage } from '../../src/features/auth/AuthForm';
 import { resendConfirmation, signUpWithEmail } from '../../src/features/auth/authService';
+import { GoogleSignInButton } from '../../src/features/auth/GoogleSignInButton';
 import { validateEmail, validatePassword } from '../../src/features/auth/validation';
 
 export default function SignUpScreen() {
@@ -88,6 +89,8 @@ export default function SignUpScreen() {
       />
       {formError ? <FormMessage tone="error">{formError}</FormMessage> : null}
       <Button label="Create account" loading={busy} onPress={() => void submit()} />
+      <FormDivider />
+      <GoogleSignInButton />
       <FormLink href="/sign-in">I already have an account</FormLink>
     </AuthForm>
   );

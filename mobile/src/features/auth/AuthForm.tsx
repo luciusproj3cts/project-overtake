@@ -28,6 +28,11 @@ export function FormMessage({ children, tone }: { children: ReactNode; tone: 'er
   );
 }
 
+/** "OR" between email sign-in and the Google button. */
+export function FormDivider() {
+  return <Text style={styles.divider}>OR</Text>;
+}
+
 /** Underlined text link to another sign-in screen. */
 export function FormLink({ href, children }: { href: Href; children: string }) {
   return (
@@ -42,6 +47,7 @@ const styles = StyleSheet.create({
   message: { ...type.body },
   error: { color: colors.danger },
   info: { color: colors.ink },
+  divider: { ...type.label, color: colors.muted, textAlign: 'center' },
   link: {
     ...type.body,
     color: colors.ink,

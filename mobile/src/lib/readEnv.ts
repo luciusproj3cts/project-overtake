@@ -2,8 +2,8 @@
 export type Env = {
   supabaseUrl: string;
   supabasePublishableKey: string;
-  /** Required from Task 7 (Google sign-in); optional until then. */
-  googleWebClientId?: string;
+  /** Google Cloud "Web" OAuth client ID, used by Google sign-in. */
+  googleWebClientId: string;
   sentryDsn?: string;
   posthogKey?: string;
 };
@@ -28,7 +28,7 @@ export function readEnv(source: Source): Env {
   return {
     supabaseUrl: required(source, 'EXPO_PUBLIC_SUPABASE_URL'),
     supabasePublishableKey: required(source, 'EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY'),
-    googleWebClientId: optional(source, 'EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID'),
+    googleWebClientId: required(source, 'EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID'),
     sentryDsn: optional(source, 'EXPO_PUBLIC_SENTRY_DSN'),
     posthogKey: optional(source, 'EXPO_PUBLIC_POSTHOG_KEY'),
   };

@@ -3,6 +3,7 @@ import { readEnv } from '../readEnv';
 const complete = {
   EXPO_PUBLIC_SUPABASE_URL: 'https://example.supabase.co',
   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_example',
+  EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: 'web-client-id.apps.googleusercontent.com',
 };
 
 describe('readEnv', () => {
@@ -10,6 +11,12 @@ describe('readEnv', () => {
     expect(() => readEnv({})).toThrow('Missing env: EXPO_PUBLIC_SUPABASE_URL');
     expect(() => readEnv({ EXPO_PUBLIC_SUPABASE_URL: 'https://example.supabase.co' })).toThrow(
       'Missing env: EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY',
+    );
+  });
+
+  it('requires the Google web client ID (Google sign-in needs it)', () => {
+    expect(() => readEnv({ ...complete, EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: '' })).toThrow(
+      'Missing env: EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID',
     );
   });
 
@@ -25,7 +32,7 @@ describe('readEnv', () => {
     ).toEqual({
       supabaseUrl: 'https://example.supabase.co',
       supabasePublishableKey: 'sb_publishable_example',
-      googleWebClientId: undefined,
+      googleWebClientId: 'web-client-id.apps.googleusercontent.com',
       sentryDsn: undefined,
       posthogKey: 'phc_x',
     });

@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  type ImageSourcePropType,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { border, colors, radius, shadow, space, type } from '../../theme/tokens';
 
@@ -12,6 +20,8 @@ export type ButtonProps = {
   disabled?: boolean;
   /** Shows a spinner and ignores presses (e.g. while saving). */
   loading?: boolean;
+  /** Small image before the label (e.g. the Google G); replaced by the spinner while loading. */
+  icon?: ImageSourcePropType;
 };
 
 const looks = {
@@ -19,6 +29,9 @@ const looks = {
   secondary: { fill: 'transparent', text: colors.ink, raised: false },
   danger: { fill: colors.danger, text: colors.paper, raised: true },
 } as const;
+
+/** Icon size: fits the 32 dp content height of a 56 dp button (12 dp padding top and bottom). */
+const ICON_SIZE = 32;
 
 /** Solid ink block offset right and down, no blur (design-system.md §3). */
 const HARD_SHADOW = `${shadow.offset}px ${shadow.offset}px 0px ${colors.ink}`;
@@ -33,6 +46,7 @@ export function Button({
   variant = 'primary',
   disabled = false,
   loading = false,
+  icon,
 }: ButtonProps) {
   const [pressedIn, setPressedIn] = useState(false);
   const look = looks[variant];
@@ -57,7 +71,11 @@ export function Button({
       ]}
     >
       <View style={styles.content}>
-        {loading ? <ActivityIndicator accessibilityLabel="Loading" color={look.text} /> : null}
+        {loading ? (
+          <ActivityIndicator accessibilityLabel="Loading" color={look.text} />
+        ) : icon ? (
+          <Image testID="button-icon" source={icon} style={styles.icon} />
+        ) : null}
         <Text style={[styles.label, { color: disabled ? colors.muted : look.text }]}>
           {label.toUpperCase()}
         </Text>
@@ -87,6 +105,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
+  },
+  icon: {
+    width: ICON_SIZE,
+    height: ICON_SIZE,
   },
   label: {
     ...type.h2,
